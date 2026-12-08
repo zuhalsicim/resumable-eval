@@ -53,7 +53,7 @@ line-length = 120
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RET", "ARG", "ERA", "PL", "RUF", "C90", "PTH"]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RET", "ARG", "BLE", "ERA", "PL", "RUF", "C90", "PTH"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 12
@@ -73,8 +73,8 @@ files = ["resumable_eval"]
 warn_unreachable = true
 
 [tool.vulture]
-paths = ["resumable_eval"]
-min_confidence = 80
+paths = ["resumable_eval", "tests"]
+min_confidence = 60
 ignore_decorators = ["@workflow.*", "@activity.*"]
 
 [tool.importlinter]

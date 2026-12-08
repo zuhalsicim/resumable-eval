@@ -28,9 +28,14 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 
 @cache
-def recorded_answers(provider: str) -> dict[int, dict[str, Any]]:
+def _recorded_answer_rows(provider: str) -> dict[int, dict[str, Any]]:
     rows: list[dict[str, Any]] = json.loads((DATA_DIR / f"{provider}.json").read_text(encoding="utf-8"))
     return {int(row["question_id"]): row for row in rows}
+
+
+def recorded_answers(provider: str) -> dict[int, dict[str, Any]]:
+    """Copies of the recorded rows. The cache keeps the originals, so a caller cannot edit them."""
+    return {question_id: dict(row) for question_id, row in _recorded_answer_rows(provider).items()}
 
 
 class Activities:

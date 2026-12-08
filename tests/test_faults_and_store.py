@@ -2,7 +2,9 @@
 # Copyright (c) 2026 Zuhal Karadavut
 
 import random
+import sqlite3
 import statistics
+from contextlib import closing
 from dataclasses import replace
 
 from resumable_eval import store
@@ -116,3 +118,29 @@ def test_cached_answers_prevent_duplicate_provider_billing_on_retry(tmp_path):
     act.answer("run-uncached", 0, PRIMARY.name, attempt=2, cache_answers=False)
     assert len(store.calls(db, "run-uncached")) == 2
     assert store.billed_cost(db, "run-uncached") == 2 * expected_cost
+
+
+def test_count_results_is_zero_when_the_run_has_no_rows(tmp_path):
+    assert store.count_results(tmp_path / "results.db", "missing") == 0
+
+
+def test_schema_is_created_when_a_reused_path_lost_its_tables(tmp_path):
+    db = tmp_path / "results.db"
+    store.connect(db).close()
+    with closing(sqlite3.connect(db)) as conn, conn:
+        conn.executescript("DROP TABLE results; DROP TABLE calls; DROP TABLE cached_answers;")
+    saved = Result("run", 1, "q4_k_m", 1, False, "SELECT 1", True, 0.0)
+    store.save_result(db, saved)
+    assert store.count_results(db, "run") == 1
+    assert store.results(db, "run") == [saved]
+
+
+def test_recorded_answers_returns_a_copy_of_the_cached_row():
+    original = recorded_answers(PRIMARY.name)[0]["correct"]
+    edited = recorded_answers(PRIMARY.name)
+    edited[0]["correct"] = not original
+    try:
+        assert recorded_answers(PRIMARY.name)[0]["correct"] is original
+        assert recorded_answers(PRIMARY.name)[0] is not edited[0]
+    finally:
+        edited[0]["correct"] = original

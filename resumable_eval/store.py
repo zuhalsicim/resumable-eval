@@ -38,14 +38,27 @@ CREATE TABLE IF NOT EXISTS cached_answers (
 
 _INIT_LOCK = threading.Lock()
 _INITIALIZED: set[Path] = set()
+_REQUIRED_TABLES = frozenset({"results", "calls", "cached_answers"})
+
+
+def _missing_tables(conn: sqlite3.Connection) -> bool:
+    present = {
+        str(name)
+        for (name,) in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('results', 'calls', 'cached_answers')"
+        )
+    }
+    return present != _REQUIRED_TABLES
 
 
 def connect(path: str | Path) -> sqlite3.Connection:
     resolved = Path(path).resolve()
     with _INIT_LOCK:
-        needs_init = resolved not in _INITIALIZED or not resolved.exists()
+        file_missing = not resolved.exists()
         conn = sqlite3.connect(resolved, timeout=30)
-        if needs_init:
+        # A path already seen can point at a new or emptied file. Schema creation still has to
+        # run when the tables are not there; CREATE TABLE IF NOT EXISTS leaves existing rows.
+        if file_missing or resolved not in _INITIALIZED or _missing_tables(conn):
             conn.execute("PRAGMA journal_mode=WAL")  # the harness can read while a worker writes
             conn.executescript(SCHEMA)
             _INITIALIZED.add(resolved)
@@ -148,4 +161,5 @@ def workers(path: str | Path, run_id: str) -> set[int]:
 def count_results(path: str | Path, run_id: str) -> int:
     with closing(connect(path)) as conn:
         row = conn.execute("SELECT COUNT(*) FROM results WHERE run_id = ?", (run_id,)).fetchone()
-    return int(row[0]) if row else 0
+    assert row is not None  # COUNT(*) always returns one row
+    return int(row[0])
