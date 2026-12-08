@@ -1,6 +1,6 @@
 [project]
 name = "resumable-eval"
-version = "1.1.2"
+version = "1.1.3"
 description = "An LLM benchmark run as a Temporal workflow: retries, a fallback provider, a budget that is never overspent, and a resume after the worker or the server is killed."
 readme = "README.md"
 requires-python = ">=3.12"
