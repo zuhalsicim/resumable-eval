@@ -206,7 +206,7 @@ My recent work focuses on numerical reliability for scientific machine learning 
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+Code: Apache-2.0, see [`LICENSE`](LICENSE). The bundled replay files in `data/` come from [sql-under-compression](https://github.com/zuhalsicim/sql-under-compression) (model outputs evaluated on Spider, Yu et al. 2018, CC BY-SA 4.0; no Spider questions or reference SQL are included).
 
 ## Related Verification & Scientific Computing Suites
 
