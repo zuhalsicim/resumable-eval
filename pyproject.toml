@@ -16,7 +16,7 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
-dependencies = ["temporalio==1.37.0"]
+dependencies = ["temporalio==1.38.0"]
 
 [project.urls]
 Homepage = "https://zuhalsicimkaradavut.com/"
@@ -29,7 +29,7 @@ resumable-eval = "resumable_eval.__main__:main"
 [project.optional-dependencies]
 dev = [
     "pytest==9.2.0",
-    "ruff==0.17.6",
+    "ruff==0.17.7",
     "coverage==7.18.0",
     "mypy==2.4.1",
     "vulture==2.16",
