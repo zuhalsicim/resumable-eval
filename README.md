@@ -1,3 +1,5 @@
+> **Archived note:** Active development moved into [invaria v1.1.0](https://github.com/zuhalsicim/invaria) (checkpointed suite runner, `SqliteAuditLedger`, and `stats.paired_release_gate`).
+
 # resumable-eval
 
 [![PyPI](https://img.shields.io/pypi/v/resumable-eval.svg)](https://pypi.org/project/resumable-eval/)
