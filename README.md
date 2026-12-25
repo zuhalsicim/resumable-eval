@@ -3,6 +3,7 @@
 # resumable-eval
 
 [![PyPI](https://img.shields.io/pypi/v/resumable-eval.svg)](https://pypi.org/project/resumable-eval/)
+[![Downloads](https://img.shields.io/pypi/dm/resumable-eval.svg)](https://pypi.org/project/resumable-eval/)
 [![Python 3.12+](https://img.shields.io/pypi/pyversions/resumable-eval.svg)](https://pypi.org/project/resumable-eval/)
 [![ci](https://github.com/zuhalsicim/resumable-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/zuhalsicim/resumable-eval/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
