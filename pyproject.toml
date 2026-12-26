@@ -22,6 +22,8 @@ dependencies = ["temporalio==1.38.0"]
 Homepage = "https://zuhalsicimkaradavut.com/"
 Repository = "https://github.com/zuhalsicim/resumable-eval"
 Issues = "https://github.com/zuhalsicim/resumable-eval/issues"
+ORCID = "https://orcid.org/0009-0008-0228-3282"
+Website = "https://zuhalsicimkaradavut.com/"
 
 [project.scripts]
 resumable-eval = "resumable_eval.__main__:main"
